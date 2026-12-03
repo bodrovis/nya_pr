@@ -27,6 +27,3 @@ jobs:
         ruby-version: ${{ matrix.ruby }}
         bundler-cache: true
     - run: bundle exec rspec
-    # - name: Coveralls
-    #   if: matrix.ruby == '4.0'
-    #   uses: coverallsapp/github-action@8d6379e14d29928660c4ba802d8e85393440b329

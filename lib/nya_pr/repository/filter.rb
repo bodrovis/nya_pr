@@ -46,10 +46,14 @@ module NyaPr
       end
 
       def build_progress(repositories)
-        Progress.new(
+        KawaiiProgress::Bar.new(
           '🐈 Checking repositories',
           total: repositories.size,
-          enabled: progress_enabled && $stderr.tty?
+          enabled: progress_enabled && $stderr.tty?,
+          width: 20,
+          filled: '━',
+          empty: '─',
+          format: '%{title} [%{bar}] %{current}/%{total} %{percentage}%% | ETA %{eta}'
         )
       end
 

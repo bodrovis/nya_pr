@@ -5,6 +5,7 @@ require 'logger'
 require 'csv'
 require 'dry/cli'
 require 'dotenv'
+require 'kawaii_progress'
 
 loader = Zeitwerk::Loader.for_gem
 loader.setup

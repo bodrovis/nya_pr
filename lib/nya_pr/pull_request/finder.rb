@@ -166,10 +166,14 @@ module NyaPr
       end
 
       def build_progress(total)
-        Progress.new(
+        KawaiiProgress::Bar.new(
           '🐾 Checking pull requests',
           total: total,
-          enabled: config.progress_enabled && $stderr.tty?
+          enabled: config.progress_enabled && $stderr.tty?,
+          width: 20,
+          filled: '♥',
+          empty: '♡',
+          format: '%{title} [%{bar}] %{current}/%{total} %{percentage}%% | ETA %{eta}'
         )
       end
 
