@@ -63,9 +63,9 @@ module NyaPr
       def parse_body(response)
         return nil if response.body.nil? || response.body.empty?
 
-        Oj.load(response.body)
-      rescue Oj::ParseError
-        raise NyaPr::Error, "Failed to parse response: #{response.body}"
+        Oj.safe_load(response.body)
+      rescue Oj::ParseError => e
+        raise NyaPr::Error, "Failed to parse response: #{e.message}"
       end
 
       def raise_on_error!(response, body, path)
@@ -89,10 +89,7 @@ module NyaPr
       end
 
       def prepare(path)
-        path.
-          delete_prefix('/').
-          gsub(%r{//}, '/').
-          gsub(%r{/+\z}, '')
+        path.squeeze('/').delete_prefix('/').delete_suffix('/')
       end
     end
   end
