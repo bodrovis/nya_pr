@@ -2,6 +2,7 @@
 
 ![Gem Version](https://img.shields.io/gem/v/nya_pr)
 ![CI](https://github.com/bodrovis/nya_pr/actions/workflows/ci.yml/badge.svg)
+![Gem Total Downloads](https://img.shields.io/gem/dt/nya_pr)
 
 **NyaPr** is a tiny Ruby tool for people who have too many GitHub repositories, too many organizations, too many pull requests, and absolutely no desire to click through all that manually.
 
