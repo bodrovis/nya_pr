@@ -25,12 +25,11 @@ module NyaPr
 
         progress_bar = build_progress(repositories.size)
 
-        pull_requests = collect_pull_requests(
-          repositories,
-          progress_bar
-        )
-
-        progress_bar.finish
+        begin
+          pull_requests = collect_pull_requests(repositories, progress_bar)
+        ensure
+          progress_bar.finish
+        end
 
         NyaPr.logger.info(
           "Finished searching for pull requests: found #{pull_requests.size}"

@@ -16,9 +16,12 @@ module NyaPr
         log_start(repositories)
 
         progress_bar = build_progress(repositories)
-        result = process_repositories(repositories, progress_bar)
 
-        progress_bar.finish
+        begin
+          result = process_repositories(repositories, progress_bar)
+        ensure
+          progress_bar.finish
+        end
 
         log_result(result)
         result

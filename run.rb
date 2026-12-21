@@ -10,7 +10,7 @@ rescue NyaPr::Error => e
   warn "nya-pr: #{e.message}"
   exit 1
 rescue Interrupt
-  warn "\nnya-pr: interrupted"
+  warn 'nya-pr: interrupted'
   exit 130
 ensure
   finished_at = Process.clock_gettime(Process::CLOCK_MONOTONIC)
