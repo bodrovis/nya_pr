@@ -10,5 +10,5 @@ group :development, :test do
   gem 'rubocop', '~> 1.0'
   gem 'rubocop-performance', '~> 1.5'
   gem 'rubocop-rspec', '>= 3.10.2'
-  gem 'webmock', '~> 4.1'
+  gem 'webmock', '~> 6.0'
 end
