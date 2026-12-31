@@ -18,6 +18,7 @@ jobs:
           - windows-latest
         ruby:
           - "4.0"
+          - "4.1"
 
     runs-on: ${{ matrix.os }}
 
